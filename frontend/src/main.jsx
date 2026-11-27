@@ -1,26 +1,30 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import { Toaster } from "react-hot-toast";
-import "./index.css";
+import React from "react";
+import ReactDOM from "react-dom/client";
+
 import App from "./App";
 
+import { AuthProvider } from "./context/AuthContext";
 import { CarbonProvider } from "./context/CarbonContext";
 
-createRoot(document.getElementById("root")).render(
-  <StrictMode>
-  <CarbonProvider>
-    <App />
-    <Toaster
-      position="top-right"
-      toastOptions={{
-        duration: 3000,
-        style: {
-          background: "#0f172a",
-          color: "#fff",
-          border: "1px solid #22c55e",
-        },
-      }}
-    />
-  </CarbonProvider>
-</StrictMode>
+import "./index.css";
+
+
+ReactDOM.createRoot(
+  document.getElementById("root")
+).render(
+
+  <React.StrictMode>
+
+    <AuthProvider>
+
+      <CarbonProvider>
+
+        <App />
+
+      </CarbonProvider>
+
+    </AuthProvider>
+
+  </React.StrictMode>
+
 );
